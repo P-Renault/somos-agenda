@@ -122,3 +122,18 @@ body{background:linear-gradient(180deg,#f8faff 0%,#f3f7fc 100%)}
   .ay-profile-panel-avatar { width:62px; height:62px; flex-basis:62px; }
   #ayProfileBusinessFields .ay-profile-grid-2 { gap:10px 8px !important; }
 }
+
+/* Dashboard KPI cards are full-card navigation targets. */
+.ay-kpi-link {
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.ay-kpi-link:hover {
+  transform: translateY(-2px);
+  border-color: #b9d5ff;
+  box-shadow: 0 12px 28px rgba(21, 91, 190, .12);
+}
+.ay-kpi-link:focus-visible {
+  outline: 3px solid rgba(20, 113, 230, .45);
+  outline-offset: 3px;
+}

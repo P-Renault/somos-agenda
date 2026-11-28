@@ -97,6 +97,13 @@
       ev.preventDefault();
       navigate(el.dataset.view);
     });
+    if (el.getAttribute("role") === "link") {
+      el.addEventListener("keydown", (ev) => {
+        if (ev.key !== "Enter" && ev.key !== " ") return;
+        ev.preventDefault();
+        el.click();
+      });
+    }
   });
 
   document.getElementById("ayMenuBtn")?.addEventListener("click", () => {
