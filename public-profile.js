@@ -263,7 +263,8 @@
     const resume = pending?.slug === slug ? pending : null;
     $('bookingPanel').hidden=false;
     bookingContextByDate=new Map();
-    bookingSelectedService=resume?.serviceId || bookingServices()[0]?.id || null;
+    const requestedService=params().get('service');
+    bookingSelectedService=resume?.serviceId || (requestedService&&bookingServices().some(x=>x.id===requestedService)?requestedService:null) || bookingServices()[0]?.id || null;
     bookingSelectedProfessional=resume?.professionalId || bookingProfessionals()[0]?.id || null;
     bookingSelectedDate=resume?.date || null;
     bookingSelectedSlot=resume?.slot || null;
@@ -367,6 +368,7 @@
     }
     const pending=readPendingDraft();
     const currentSlug=r.data?.business?.slug || slug;
+    if(params().get('book')==='1'){setTimeout(()=>openBooking({scroll:true}),180);return;}
     if(pending?.slug === currentSlug){
       try{
         const s=await client.auth.getSession();

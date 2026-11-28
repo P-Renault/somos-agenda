@@ -39,3 +39,28 @@ button{cursor:pointer}
 .market-notification b{position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:#e53935}
 .account-avatar{width:42px!important;height:42px!important}
 @media(max-width:720px){.market-notification{width:38px;height:38px;font-size:19px}.account-avatar{width:39px!important;height:39px!important}.market-header-actions{gap:6px}.market-logout{font-size:10px!important;padding:8px 9px!important}}
+
+
+/* Marketplace de servicios: resultados individuales */
+.market-mode-switch{display:flex;gap:8px;justify-content:center;margin:18px auto 8px}
+.market-mode-button{appearance:none;border:1px solid #dce5ef;background:#fff;color:#4b6078;border-radius:999px;padding:11px 24px;font:700 15px/1 Inter,sans-serif;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.market-mode-button.active{background:#173f68;border-color:#173f68;color:#fff;box-shadow:0 5px 16px #173f6825}
+.service-market-card{background:#fff;border:1px solid #e5ebf2;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px #1c35550b;cursor:pointer;display:flex;flex-direction:column;min-width:0;transition:transform .16s,box-shadow .16s}
+.service-market-card:hover,.service-market-card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 32px #1c35551a;outline:2px solid #c8d9ec;outline-offset:1px}
+.service-market-cover{height:178px;position:relative;background:#eef3f8;overflow:hidden}
+.service-market-cover>img{width:100%;height:100%;object-fit:cover;display:block}
+.service-market-category{position:absolute;left:14px;bottom:13px;background:#fffE;border:1px solid #ffffffaa;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;color:#294966;backdrop-filter:blur(8px)}
+.service-market-body{padding:17px 18px 15px;display:flex;flex-direction:column;flex:1}
+.service-market-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.service-market-title-row h2{font-size:18px;line-height:1.3;margin:0;color:#183652;font-weight:800}
+.service-market-title-row>strong{font-size:16px;white-space:nowrap;color:#173f68}
+.service-market-description{margin:9px 0 0;color:#738397;font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.service-market-business{display:flex;align-items:center;gap:10px;margin-top:15px;min-width:0}
+.service-market-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:#edf3f9;color:#315979;font-weight:800;font-size:12px;overflow:hidden}
+.service-market-avatar img{width:100%;height:100%;object-fit:cover}
+.service-market-business>span:last-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.service-market-business b{font-size:13px;color:#29445e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.service-market-business small{font-size:12px;color:#8593a3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.service-market-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px;padding-top:12px;border-top:1px solid #edf1f5;color:#718196;font-size:12px}
+.service-market-cta{font-weight:800;color:#1767a7}
+@media(max-width:700px){.market-mode-switch{margin:14px auto 6px}.market-mode-button{padding:10px 21px;font-size:14px}.service-market-cover{height:160px}.service-market-body{padding:15px}.service-market-title-row h2{font-size:17px}}

@@ -28,6 +28,7 @@
   }
   const iconByCategory = { 'pesca-caza':'🎣','artesania-tejido':'🧶',barberia:'✂',peluqueria:'✂',estetica:'✿',salud:'♥',bienestar:'✧',entrenamiento:'♜',educacion:'▣','servicios-profesionales':'▣',hogar:'⌂',automotriz:'●',mascotas:'●',otros:'•'};
   let categoriesData = [];
+  let resultMode = 'businesses';
 
   function categoryImage(item){
     return item.cover_url || stableCategoryImage(item.category_slug, item.slug);
@@ -77,6 +78,21 @@
         <span><b class="meta-icon">＄</b>${price === 'Consultar' ? price : `Desde ${price}`}</span>
         <span class="card-arrow" aria-hidden="true">→</span>
       </div>
+    </article>`;
+  }
+
+  function serviceCard(item){
+    const cover = item.cover_url || stableCategoryImage(item.category_slug,item.service_id);
+    const logo = item.logo_url ? `<span class="service-market-avatar has-image"><img src="${esc(item.logo_url)}" alt="" loading="lazy"></span>` : `<span class="service-market-avatar">${esc(initials(item.business_name))}</span>`;
+    const location = [item.comuna,item.city].filter(Boolean).join(', ') || 'Ubicación no informada';
+    const price = item.price != null ? money(item.price) : 'Consultar';
+    const href = `public-profile.html?slug=${encodeURIComponent(item.slug)}&service=${encodeURIComponent(item.service_id)}&book=1`;
+    return `<article class="service-market-card" tabindex="0" data-href="${esc(href)}" aria-label="Ver servicio ${esc(item.service_name)}">
+      <div class="service-market-cover"><img src="${esc(cover)}" alt="" loading="lazy"><span class="service-market-category">${esc(item.category_name||'Servicios')}</span></div>
+      <div class="service-market-body"><div class="service-market-title-row"><h2>${esc(item.service_name)}</h2><strong>${esc(price)}</strong></div>
+      ${item.description?`<p class="service-market-description">${esc(item.description)}</p>`:''}
+      <div class="service-market-business">${logo}<span><b>${esc(item.business_name)}</b><small>⌖ ${esc(location)}</small></span></div>
+      <div class="service-market-footer"><span>◷ ${Number(item.duration_minutes||0)} min</span><span class="service-market-cta">Ver y reservar →</span></div></div>
     </article>`;
   }
 
@@ -190,25 +206,46 @@
     });
   }
 
-  function setLoading(text='Buscando negocios...'){ $('resultStatus').textContent=text; $('results').innerHTML='<div class="loading-card"><span class="loading-dot"></span><span>Cargando negocios disponibles...</span></div>'; }
+  function setLoading(text='Buscando negocios...'){
+    $('resultStatus').textContent=text;
+    $('results').innerHTML='<div class="loading-card"><span class="loading-dot"></span><span>Cargando '+(resultMode==='services'?'servicios':'negocios')+' disponibles...</span></div>';
+  }
   function updateClear(){ $('clearFilters').hidden = !($('query').value.trim() || $('city').value.trim() || $('category').value); }
+
+  function bindResultCards(selector){
+    document.querySelectorAll(selector).forEach(el=>{
+      const go=()=>{ window.location.href=el.dataset.href; };
+      el.addEventListener('click',go);
+      el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+    });
+  }
 
   async function search(){
     if (!client){ $('resultStatus').textContent='No fue posible conectar con Agenda Ya.'; return; }
     setLoading(); updateClear();
+    if(resultMode==='services'){
+      const r=await client.rpc('search_public_services',{p_query:$('query').value.trim(),p_category_slug:$('category').value,p_city:$('city').value.trim(),p_limit:36,p_offset:0});
+      if(r.error){$('resultStatus').textContent='No fue posible cargar los servicios.';$('results').innerHTML='<div class="empty-card"><h2>Algo salió mal.</h2><p>Intenta nuevamente en unos segundos.</p></div>';console.error('Agenda Ya services marketplace:',r.error);return;}
+      const items=r.data?.items||[];
+      $('resultStatus').textContent=items.length?`${r.data?.total||items.length} servicios disponibles`:'No encontramos servicios con esos filtros.';
+      $('results').innerHTML=items.length?items.map(serviceCard).join(''):`<div class="empty-card"><div class="empty-icon">⌕</div><h2>No encontramos servicios.</h2><p>Prueba con otro nombre, categoría o comuna.</p></div>`;
+      bindResultCards('.service-market-card');
+      return;
+    }
     const r = await client.rpc('search_public_businesses',{p_query:$('query').value.trim(),p_category_slug:$('category').value,p_city:$('city').value.trim(),p_limit:24,p_offset:0});
     if (r.error){ $('resultStatus').textContent='No fue posible cargar los negocios.'; $('results').innerHTML='<div class="empty-card"><h2>Algo salió mal.</h2><p>Intenta nuevamente en unos segundos.</p></div>'; return; }
     const items = r.data?.items || [];
     $('resultStatus').textContent = items.length ? `${r.data?.total || items.length} negocios disponibles` : 'No encontramos negocios con esos filtros.';
     $('results').innerHTML = items.length ? items.map(card).join('') : `<div class="empty-card"><div class="empty-icon">⌕</div><h2>No encontramos resultados.</h2><p>Prueba con otra categoría, ciudad o servicio.</p></div>`;
-    document.querySelectorAll('.business-card').forEach(el=>{
-      const go=()=>{ window.location.href=el.dataset.href; };
-      el.addEventListener('click',e=>{ if(e.target.closest('.favorite-button')) return; go(); });
-      el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();go();} });
-    });
+    bindResultCards('.business-card');
     document.querySelectorAll('.favorite-button').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();btn.classList.toggle('active');btn.textContent=btn.classList.contains('active')?'♥':'♡';}));
   }
 
+  document.querySelectorAll('[data-result-mode]').forEach(btn=>btn.addEventListener('click',()=>{
+    resultMode=btn.dataset.resultMode==='services'?'services':'businesses';
+    document.querySelectorAll('[data-result-mode]').forEach(x=>{const active=x.dataset.resultMode===resultMode;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});
+    search();
+  }));
   $('searchForm').addEventListener('submit',e=>{e.preventDefault();search();});
   $('clearFilters').addEventListener('click',()=>{ $('query').value=''; $('city').value=''; $('category').value=''; $('categoryRail').querySelectorAll('.category-chip').forEach((x,i)=>x.classList.toggle('active',i===0)); search(); });
   $('category').addEventListener('change',()=>{ const v=$('category').value; $('categoryRail').querySelectorAll('.category-chip').forEach(x=>x.classList.toggle('active',(x.dataset.category||'')===v)); search(); });
