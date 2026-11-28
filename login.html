@@ -352,7 +352,7 @@
       <span>Volver a Agenda YA</span>
     </button>
         <div class="ay-auth-brand" aria-label="Agenda Ya">
-         
+          <img src="assets/agenda-ya-logo-auth.png" alt="Agenda Ya · Encuentra. Elige. Agenda.">
         </div>
       </div>
       <div class="ay-auth-intro">
@@ -671,5 +671,19 @@
 })();
 </script>
 
+
+<style id="ay-auth-logo-centered-and-eyebrow-hidden">
+  /* Logo de marca centrado en la parte superior de acceso y registro. */
+  #ayAuthView .ay-auth-topbar{position:relative!important;width:100%!important;min-height:76px!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;box-sizing:border-box!important}
+  #ayAuthView .ay-auth-brand{display:flex!important;position:absolute!important;left:50%!important;top:0!important;transform:translateX(-50%)!important;width:min(235px,62vw)!important;height:68px!important;min-height:0!important;margin:0!important;padding:0!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:5!important}
+  #ayAuthView .ay-auth-brand img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;background:#fff!important;mix-blend-mode:normal!important}
+  #ayAuthView .ay-auth-eyebrow{display:none!important}
+  @media(max-width:900px){
+    #ayAuthView .ay-auth-topbar{min-height:74px!important;margin:0 0 8px!important}
+    #ayAuthView .ay-auth-brand{top:0!important;width:min(220px,62vw)!important;height:62px!important}
+    #ayAuthView .ay-auth-intro{position:relative!important;top:auto!important;left:auto!important;right:auto!important;width:100%!important;margin:0 0 10px!important;padding:0!important;text-align:left!important}
+  }
+  @media(max-width:380px){#ayAuthView .ay-auth-brand{width:min(195px,60vw)!important;height:56px!important}}
+</style>
 </body>
 </html>
