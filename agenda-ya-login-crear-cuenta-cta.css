@@ -108,3 +108,132 @@
     font-size:20px!important;
   }
 }
+
+/* PATCH 2026-11-28: confirmation input must match the password field exactly */
+#ayAuthView #ayAuthForm #ayPasswordConfirmWrap .ay-auth-password-copy {
+  display:flex!important;
+  position:relative!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#ayAuthView #ayAuthForm #ayPasswordConfirmWrap .ay-auth-label {
+  display:block!important;
+  margin:0 0 5px!important;
+}
+#ayAuthView #ayAuthForm #ayPasswordConfirmWrap #ayAuthPasswordConfirm {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  height:40px!important;
+  min-height:40px!important;
+  box-sizing:border-box!important;
+  padding:0 42px 0 0!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:none!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#5b6572!important;
+  font-family:inherit!important;
+  font-size:16px!important;
+  font-weight:400!important;
+  line-height:1.25!important;
+}
+#ayAuthView #ayAuthForm #ayPasswordConfirmWrap #ayAuthPasswordConfirmToggle {
+  display:grid!important;
+  place-items:center!important;
+  position:absolute!important;
+  right:0!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  width:38px!important;
+  height:38px!important;
+  min-width:38px!important;
+  margin:0!important;
+  padding:8px!important;
+  border:0!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  color:#8ca2bd!important;
+  box-shadow:none!important;
+  cursor:pointer!important;
+}
+#ayAuthView #ayAuthForm #ayPasswordConfirmWrap #ayAuthPasswordConfirmToggle svg {
+  width:21px!important;height:21px!important;display:block!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+}
+#ayAuthView #ayAuthForm #ayPasswordConfirmWrap #ayAuthPasswordConfirmToggle .ay-eye-closed {
+  display:none!important;
+}
+#ayAuthView #ayAuthForm #ayPasswordConfirmWrap #ayAuthPasswordConfirmToggle[aria-pressed="true"] .ay-eye-open {
+  display:none!important;
+}
+#ayAuthView #ayAuthForm #ayPasswordConfirmWrap #ayAuthPasswordConfirmToggle[aria-pressed="true"] .ay-eye-closed {
+  display:block!important;
+}
+/* Signup mode: keep the bottom question and its full-width action visible */
+#ayAuthView .ay-auth-switch {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:18px 0 0!important;
+  padding:0 0 18px!important;
+  overflow:visible!important;
+}
+#ayAuthView #ayAuthSwitchText {
+  display:block!important;
+  width:100%!important;
+  text-align:center!important;
+  line-height:1.35!important;
+}
+#ayAuthView #ayAuthSwitch {
+  display:flex!important;
+  flex:0 0 60px!important;
+  width:100%!important;
+  height:60px!important;
+  min-height:60px!important;
+  max-height:60px!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  visibility:visible!important;
+  opacity:1!important;
+  color:#fff!important;
+  background:linear-gradient(135deg,#153b75 0%,#0b2858 100%)!important;
+  border:1px solid #0b2858!important;
+  border-radius:15px!important;
+  font-size:17px!important;
+  font-weight:850!important;
+  line-height:1.2!important;
+  white-space:normal!important;
+}
+@media(max-width:900px) {
+  #ayAuthView .ay-auth-wrap {
+    justify-content:flex-start!important;
+    align-items:stretch!important;
+    padding-top:18px!important;
+    padding-bottom:24px!important;
+    min-height:100dvh!important;
+    height:auto!important;
+    overflow:visible!important;
+  }
+  #ayAuthView .ay-auth-card,
+  #ayAuthView #ayAuthFormPanel,
+  #ayAuthView #ayAuthForm {
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+  }
+  #ayAuthView .ay-auth-switch {
+    margin-top:14px!important;
+    padding-bottom:22px!important;
+  }
+  #ayAuthView #ayAuthForm #ayPasswordConfirmWrap .ay-auth-password-copy {
+    min-height:0!important;
+  }
+}
