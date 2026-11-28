@@ -162,3 +162,68 @@
     font-size: clamp(22px, 5.8vw, 25px) !important;
   }
 }
+
+
+/* Logo auténtico y transparente, colocado antes del encabezado en ambos formularios. */
+@media (max-width: 900px) {
+  #ayAuthView .ay-auth-topbar {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 0 10px !important;
+    padding: 26px 0 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  #ayAuthView .ay-auth-back {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    align-self: auto !important;
+    margin: 0 !important;
+    min-height: 20px !important;
+    z-index: 2 !important;
+  }
+  #ayAuthView .ay-auth-brand {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+  #ayAuthView .ay-auth-brand img {
+    display: block !important;
+    width: min(54%, 205px) !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 62px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    background: transparent !important;
+    margin: 0 auto !important;
+  }
+  #ayAuthView .ay-auth-intro {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+}
+@media (max-width: 390px) {
+  #ayAuthView .ay-auth-brand img {
+    width: min(50%, 185px) !important;
+    max-height: 56px !important;
+  }
+}
