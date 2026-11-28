@@ -6,6 +6,9 @@
   <title>Agenda Ya — Acceso</title>
   <link rel="stylesheet" href="agenda-ya-shell.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="agenda-ya-login-fit.css">
+  <link rel="stylesheet" href="agenda-ya-login-glass.css">
+  <link rel="stylesheet" href="agenda-ya-login-final.css">
 
   <style id="ay-b13-notification-header-inline">
     .ay-notification-trigger{position:relative;display:inline-flex!important;align-items:center;justify-content:center;}
@@ -228,6 +231,101 @@
 }
 </style>
 
+
+  <style id="ay-login-confirm-password-layout-final">
+    /* Confirmación: misma estructura y alineación que Email y Contraseña. */
+    #ayAuthForm #ayPasswordConfirmWrap[hidden] { display: none !important; }
+    /* El campo conserva la etiqueta superior y el input completo como los campos hermanos. */
+    #ayAuthForm .ay-auth-field.ay-auth-confirm-field {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+    }
+    #ayAuthForm .ay-auth-field.ay-auth-confirm-field > .ay-auth-field-copy {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+    }
+    #ayAuthForm .ay-auth-field.ay-auth-confirm-field .ay-auth-label {
+      display: block;
+      margin: 0 0 7px;
+    }
+    #ayAuthForm .ay-auth-confirm-control {
+      display: flex;
+      align-items: center;
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      height: 44px;
+      padding: 0 14px 0 16px;
+      gap: 12px;
+      border: 1px solid #dfe2e7;
+      border-radius: 12px;
+      background: #fff;
+    }
+    #ayAuthForm .ay-auth-confirm-control:focus-within {
+      border-color: #1684e8;
+      box-shadow: 0 0 0 3px rgba(22,132,232,.10);
+    }
+    #ayAuthForm .ay-auth-confirm-control > .ay-auth-field-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      padding: 0;
+      color: #7b8490;
+      pointer-events: none;
+    }
+    #ayAuthForm .ay-auth-confirm-control > .ay-auth-field-icon svg {
+      display: block;
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #ayAuthForm .ay-auth-confirm-control .ay-auth-input {
+      display: block;
+      flex: 1 1 auto;
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0 !important;
+      outline: 0;
+      box-shadow: none !important;
+      background: transparent;
+    }
+  </style>
+
+  <style id="ay-legal-signup-consents-css">
+    #aySignupLegalConsents[hidden]{display:none!important}
+    #aySignupLegalConsents{display:grid;gap:10px;margin:2px 0 4px;padding:13px;border:1px solid #dce8f5;border-radius:13px;background:#f7fbff}
+    #aySignupLegalConsents label{display:flex;align-items:flex-start;gap:9px;color:#334a66;font-size:12px;line-height:1.45;font-weight:500}
+    #aySignupLegalConsents input{flex:0 0 17px;width:17px;height:17px;margin:1px 0 0;accent-color:#0876dc}
+    #aySignupLegalConsents a{color:#0876dc;font-weight:800;text-decoration:underline}
+    #aySignupLegalConsents p{margin:0;color:#748399;font-size:10px;line-height:1.45}
+  </style>
+
+  <link rel="stylesheet" href="agenda-ya-login-correccion-visual.css">
+  <link rel="stylesheet" href="agenda-ya-login-referencia.css?v=20261127-mobile-signup-fix">
+<link rel="stylesheet" href="agenda-ya-login-crear-cuenta-cta.css?v=20261128">
+<style id="ay-mobile-signup-layout-failsafe">
+@media(max-width:900px){#ayAuthView .ay-login-marketing{display:none!important}#ayAuthView .ay-auth-wrap{display:flex!important;flex-direction:column!important;width:100%!important;max-width:560px!important;min-width:0!important;height:auto!important;min-height:100dvh!important;margin:0 auto!important;padding:22px 20px 30px!important;overflow:visible!important;background:#fff!important}#ayAuthView .ay-auth-card{width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}#ayAuthView .ay-auth-form{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important}#ayAuthView .ay-legal-signup-consents{width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}}
+</style>
 </head>
 <body>
   <section class="ay-auth" id="ayAuthView" aria-label="Acceso Agenda Ya">
@@ -235,6 +333,18 @@
     <div class="ay-auth-bg-shape ay-auth-bg-shape-b" aria-hidden="true"></div>
     <div class="ay-auth-bg-shape ay-auth-bg-shape-c" aria-hidden="true"></div>
     <div class="ay-auth-wrap">
+      <aside class="ay-login-marketing" aria-label="Beneficios de Agenda YA">
+        <div class="ay-login-marketing-inner">
+          <p class="ay-login-kicker"><span aria-hidden="true"></span> RESERVAS INTELIGENTES · AGENDA YA</p>
+          <h2>Tu tiempo,<br>tus reservas,<br><em>todo en un solo lugar.</em></h2>
+          <p class="ay-login-description">Conecta con tus clientes, organiza tus servicios y gestiona tu agenda desde una plataforma sencilla.</p>
+          <div class="ay-login-benefits">
+            <article><span class="ay-login-benefit-icon" aria-hidden="true">✓</span><div><strong>Reservas organizadas</strong><small>Tu agenda siempre bajo control</small></div></article>
+            <article><span class="ay-login-benefit-icon" aria-hidden="true">↗</span><div><strong>Haz crecer tu negocio</strong><small>Más visibilidad y nuevos clientes</small></div></article>
+            <article><span class="ay-login-benefit-icon" aria-hidden="true">◷</span><div><strong>Ahorra tiempo</strong><small>Menos coordinación, más atención</small></div></article>
+          </div>
+          </div>
+      </aside>
       <div class="ay-auth-topbar">
         <button class="ay-auth-back" id="ayAuthBack" type="button" aria-label="Volver a Agenda YA"
       onclick="if(history.length>1){history.back()}else{location.href='landing.html'}">
@@ -242,7 +352,7 @@
       <span>Volver a Agenda YA</span>
     </button>
         <div class="ay-auth-brand" aria-label="Agenda Ya">
-          <img src="assets/agenda-ya-logo-transparent.png" alt="Agenda Ya">
+          <img src="assets/agenda-ya-logo-auth.png" alt="Agenda Ya · Encuentra. Elige. Agenda.">
         </div>
       </div>
       <div class="ay-auth-intro">
@@ -255,7 +365,13 @@
           <form class="ay-auth-form" id="ayAuthForm" novalidate>
             <label class="ay-auth-field"><span class="ay-auth-field-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="3"/><path d="m5 9 11 9L27 9"/></svg></span><span class="ay-auth-field-copy"><span class="ay-auth-label">Email</span><input class="ay-auth-input" id="ayAuthEmail" type="email" autocomplete="email" placeholder="tu@email.com" required></span></label>
             <label class="ay-auth-field"><span class="ay-auth-field-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="14" width="20" height="14" rx="3"/><path d="M10 14V10a6 6 0 0 1 12 0v4"/></svg></span><span class="ay-auth-field-copy ay-auth-password-copy"><span class="ay-auth-label">Contraseña</span><input class="ay-auth-input" id="ayAuthPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Ingresa tu contraseña" required><button class="ay-auth-eye" id="ayAuthPasswordToggle" type="button" aria-label="Mostrar contraseña"><svg class="ay-eye-open" viewBox="0 0 32 32"><path d="M3 16s4.8-7 13-7 13 7 13 7-4.8 7-13 7S3 16 3 16Z"/><circle cx="16" cy="16" r="3.5"/></svg><svg class="ay-eye-closed" viewBox="0 0 32 32"><path d="m5 5 22 22M12.5 12.5a5 5 0 0 0 7 7M8 8.8C4.9 11 3 14 3 16c0 0 4.8 7 13 7 2.2 0 4.2-.5 5.9-1.3M24 20.5C27 18.4 29 16 29 16s-4.8-7-13-7c-1.5 0-2.9.2-4.2.6"/></svg></button></span></label>
-            <label class="ay-auth-label ay-auth-confirm-field" id="ayPasswordConfirmWrap" hidden><span>Confirmar contraseña</span><input class="ay-auth-input" id="ayAuthPasswordConfirm" type="password" autocomplete="new-password" minlength="6"></label>
+            <label class="ay-auth-field ay-auth-confirm-field" id="ayPasswordConfirmWrap" hidden><span class="ay-auth-field-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="14" width="20" height="14" rx="3"/><path d="M10 14V10a6 6 0 0 1 12 0v4"/></svg></span><span class="ay-auth-field-copy ay-auth-password-copy"><span class="ay-auth-label">Confirmar contraseña</span><input class="ay-auth-input" id="ayAuthPasswordConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="Confirma tu contraseña"><button class="ay-auth-eye" id="ayAuthPasswordConfirmToggle" type="button" aria-label="Mostrar confirmar contraseña" aria-pressed="false"><svg class="ay-eye-open" viewBox="0 0 32 32"><path d="M3 16s4.8-7 13-7 13 7 13 7-4.8 7-13 7S3 16 3 16Z"/><circle cx="16" cy="16" r="3.5"/></svg><svg class="ay-eye-closed" viewBox="0 0 32 32"><path d="m5 5 22 22M12.5 12.5a5 5 0 0 0 7 7M8 8.8C4.9 11 3 14 3 16c0 0 4.8 7 13 7 2.2 0 4.2-.5 5.9-1.3M24 20.5C27 18.4 29 16 29 16s-4.8-7-13-7c-1.5 0-2.9.2-4.2.6"/></svg></button></span></label>
+            <div class="ay-legal-signup-consents" id="aySignupLegalConsents" hidden>
+              <label><input type="checkbox" id="ayAcceptTerms" required><span>He leído y acepto las <a href="docs/legal/14-condiciones-de-uso.pdf" target="_blank" rel="noopener">Condiciones de uso</a>.</span></label>
+              <label><input type="checkbox" id="ayAcknowledgePrivacy" required><span>He leído la <a href="docs/legal/13-politica-privacidad-proteccion-datos.pdf" target="_blank" rel="noopener">Política de privacidad</a> y entiendo cómo se tratarán mis datos.</span></label>
+              <label class="ay-legal-optional"><input type="checkbox" id="ayMarketingConsent"><span>Acepto recibir novedades y promociones. (Opcional)</span></label>
+              <p>Las dos primeras confirmaciones son necesarias para crear una cuenta por este formulario. La autorización comercial es opcional y puede retirarse.</p>
+            </div>
             <button class="ay-auth-primary" id="ayAuthSubmit" type="submit"><span>Iniciar sesión</span><b>→</b></button>
           </form>
           <p class="ay-auth-status" id="ayAuthStatus" aria-live="polite"></p>
@@ -330,7 +446,7 @@
   <script src="agenda-ya-shell.js"></script>
   <script src="agenda-ya-profile.js"></script>
   <script src="auth.js"></script>
-  <script src="business-notification-engine.js"></script>
+  <!-- El motor de notificaciones solo se carga en dashboard.html, después de autenticar. -->
 <script src="membership-engine.js?v=13.0.0"></script>
 <script src="entitlements-engine.js?v=13.0.0"></script>
 <script src="limits-engine.js?v=13.0.0"></script>
@@ -412,5 +528,162 @@
     });
   })();
   </script>
+  <script id="ay-login-password-visibility-fix">
+  (() => {
+    const bindPasswordToggle = () => {
+      const password = document.getElementById("ayAuthPassword");
+      const toggle = document.getElementById("ayAuthPasswordToggle");
+      if (!password || !toggle || toggle.dataset.ayBound === "1") return;
+      toggle.dataset.ayBound = "1";
+      toggle.addEventListener("click", (event) => {
+        event.preventDefault();
+        const show = password.type === "password";
+        password.type = show ? "text" : "password";
+        toggle.setAttribute("aria-label", show ? "Ocultar contraseña" : "Mostrar contraseña");
+        toggle.setAttribute("aria-pressed", show ? "true" : "false");
+        const openEye = toggle.querySelector(".ay-eye-open");
+        const closedEye = toggle.querySelector(".ay-eye-closed");
+        if (openEye) openEye.style.display = show ? "none" : "";
+        if (closedEye) closedEye.style.display = show ? "" : "none";
+      });
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bindPasswordToggle, { once: true });
+    } else {
+      bindPasswordToggle();
+    }
+  })();
+  </script>
+  <script id="ay-login-confirm-password-mode-fix">
+  (() => {
+    const init = () => {
+      const form = document.getElementById("ayAuthForm");
+      const wrap = document.getElementById("ayPasswordConfirmWrap");
+      const confirm = document.getElementById("ayAuthPasswordConfirm");
+      const switchButton = document.getElementById("ayAuthSwitch");
+      const switchText = document.getElementById("ayAuthSwitchText");
+      const submit = document.getElementById("ayAuthSubmit");
+      const password = document.getElementById("ayAuthPassword");
+      if (!form || !wrap || !confirm || !switchButton || !submit) return;
+
+      const isCreateMode = () => {
+        const label = (submit.textContent || "").toLocaleLowerCase("es");
+        const switchLabel = (switchButton.textContent || "").toLocaleLowerCase("es");
+        return label.includes("crear cuenta") || switchLabel.includes("iniciar sesión") || switchLabel.includes("iniciar sesion");
+      };
+      const syncMode = (createMode) => {
+        wrap.hidden = !createMode;
+        confirm.required = createMode;
+        confirm.disabled = !createMode;
+        if (!createMode) {
+          confirm.value = "";
+          confirm.setCustomValidity("");
+          if (password) password.autocomplete = "current-password";
+        } else if (password) {
+          password.autocomplete = "new-password";
+        }
+        if (switchText) switchText.textContent = createMode ? "¿Ya tienes cuenta?" : "¿No tienes una cuenta?";
+        switchButton.textContent = createMode ? "Inicio de sesión" : "Crear cuenta";
+        submit.querySelector("span")?.replaceChildren(document.createTextNode(createMode ? "Crear cuenta" : "Iniciar sesión"));
+        const arrow = submit.querySelector("b");
+        if (arrow) arrow.textContent = createMode ? "" : "→";
+      };
+
+      // Estado inicial seguro: login con solo email y contraseña.
+      syncMode(false);
+      switchButton.addEventListener("click", () => {
+        // auth.js actualiza primero las etiquetas; leer el estado después de ese cambio.
+        window.setTimeout(() => syncMode(isCreateMode()), 0);
+      });
+
+      form.addEventListener("submit", (event) => {
+        if (wrap.hidden) return;
+        if (password && confirm.value !== password.value) {
+          event.preventDefault();
+          confirm.setCustomValidity("Las contraseñas no coinciden.");
+          confirm.reportValidity();
+          confirm.addEventListener("input", () => confirm.setCustomValidity(""), { once: true });
+        }
+      }, true);
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init, { once: true });
+    } else {
+      init();
+    }
+  })();
+  </script>
+<script src="legal-center.js" defer></script>
+  <script id="ay-login-remove-stray-literal">
+  (() => {
+    const clean = () => {
+      const roots = [document.body, document.documentElement].filter(Boolean);
+      roots.forEach(root => Array.from(root.childNodes).forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE && node.textContent.trim() === "\\n") node.remove();
+      }));
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", clean, { once: true });
+    else clean();
+  })();
+  </script>
+
+<script id="ay-login-confirm-password-visibility">
+(() => {
+  const init = () => {
+    const input = document.getElementById("ayAuthPasswordConfirm");
+    const button = document.getElementById("ayAuthPasswordConfirmToggle");
+    if (!input || !button || button.dataset.ayBound === "1") return;
+    button.dataset.ayBound = "1";
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      button.setAttribute("aria-label", show ? "Ocultar confirmar contraseña" : "Mostrar confirmar contraseña");
+      button.setAttribute("aria-pressed", show ? "true" : "false");
+      const open = button.querySelector(".ay-eye-open");
+      const closed = button.querySelector(".ay-eye-closed");
+      if (open) open.style.display = show ? "none" : "";
+      if (closed) closed.style.display = show ? "" : "none";
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
+  else init();
+})();
+</script>
+
+
+<script id="ay-confirm-password-eye-fix">
+(() => {
+  const bind = () => {
+    const input = document.getElementById("ayAuthPasswordConfirm");
+    const button = document.getElementById("ayAuthPasswordConfirmToggle");
+    if (!input || !button || button.dataset.eyeFixBound === "1") return;
+    button.dataset.eyeFixBound = "1";
+    button.addEventListener("click", () => {
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      button.setAttribute("aria-pressed", show ? "true" : "false");
+      button.setAttribute("aria-label", show ? "Ocultar confirmar contraseña" : "Mostrar confirmar contraseña");
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind, {once:true});
+  else bind();
+})();
+</script>
+
+
+<style id="ay-auth-logo-centered-and-eyebrow-hidden">
+  /* Logo de marca centrado en la parte superior de acceso y registro. */
+  #ayAuthView .ay-auth-topbar{position:relative!important;width:100%!important;min-height:76px!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;box-sizing:border-box!important}
+  #ayAuthView .ay-auth-brand{display:flex!important;position:absolute!important;left:50%!important;top:0!important;transform:translateX(-50%)!important;width:min(235px,62vw)!important;height:68px!important;min-height:0!important;margin:0!important;padding:0!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:5!important}
+  #ayAuthView .ay-auth-brand img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;background:#fff!important;mix-blend-mode:normal!important}
+  #ayAuthView .ay-auth-eyebrow{display:none!important}
+  @media(max-width:900px){
+    #ayAuthView .ay-auth-topbar{min-height:74px!important;margin:0 0 8px!important}
+    #ayAuthView .ay-auth-brand{top:0!important;width:min(220px,62vw)!important;height:62px!important}
+    #ayAuthView .ay-auth-intro{position:relative!important;top:auto!important;left:auto!important;right:auto!important;width:100%!important;margin:0 0 10px!important;padding:0!important;text-align:left!important}
+  }
+  @media(max-width:380px){#ayAuthView .ay-auth-brand{width:min(195px,60vw)!important;height:56px!important}}
+</style>
 </body>
 </html>
